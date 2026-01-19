@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "remote-credentials"
+version = "0.1.0"
+description = "Remote token provider for remote webhooks with local caching"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.25.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "msgraph-sdk>=1.52.0",
+    "python-dotenv>=1.2.1",
+    "openai>=2.15.0",
+]
+
+[project.optional-dependencies]
+google = [
+    "google-auth>=2.0.0",
+    "google-cloud-bigquery>=3.40.0",
+]
+azure = ["azure-core>=1.0.0"]
+all = [
+    "google-auth>=2.0.0",
+    "google-cloud-bigquery>=3.40.0",
+    "azure-core>=1.0.0",
+]
+
+[project.urls]
+Repository = "https://github.com/eduresser/remote-credentials"
